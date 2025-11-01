@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "prestasis",
+  "info": {
+    "singularName": "prestasi",
+    "pluralName": "prestasis",
+    "displayName": "prestasi"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "judul_prestasi": {
+      "type": "string",
+      "maxLength": 150
+    },
+    "tanggal": {
+      "type": "date"
+    },
+    "penyelenggara": {
+      "type": "string",
+      "maxLength": 150
+    },
+    "deskripsi": {
+      "type": "text"
+    },
+    "bukti_prestasi": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "mahasiswa_id": {
+      "type": "integer"
+    },
+    "mahasiswa": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::mahasiswa.mahasiswa",
+      "inversedBy": "prestasis"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+    "kind": "collectionType",
+    "collectionName": "kegiatan_mahasiswas",
+    "info": {
+        "singularName": "kegiatan-mahasiswa",
+        "pluralName": "kegiatan-mahasiswas",
+        "displayName": "kegiatan_mahasiswa"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "kegiatan_id": {
+            "type": "integer"
+        },
+        "mahasiswa_id": {
+            "type": "integer"
+        },
+        "peran": {
+            "type": "string",
+            "maxLength": 100
+        },
+        "kegiatan": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::kegiatan.kegiatan",
+            "inversedBy": "kegiatan_mahasiswas"
+        }
+    }
+}

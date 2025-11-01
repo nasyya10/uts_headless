@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "mahasiswas",
+  "info": {
+    "singularName": "mahasiswa",
+    "pluralName": "mahasiswas",
+    "displayName": "mahasiswa"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nim": {
+      "type": "string",
+      "maxLength": 10
+    },
+    "nama": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "prodi": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "angkatan": {
+      "type": "date"
+    },
+    "email": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "no_hp": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "alamat_provinsi": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "alamat_kota": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "alamat_detail": {
+      "type": "text"
+    },
+    "kegiatans": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::kegiatan.kegiatan",
+      "mappedBy": "mahasiswas"
+    },
+    "prestasis": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::prestasi.prestasi",
+      "mappedBy": "mahasiswa"
+    },
+    "organisasis": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::organisasi.organisasi",
+      "inversedBy": "mahasiswas"
+    }
+  }
+}

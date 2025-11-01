@@ -1,0 +1,35 @@
+{
+    "kind": "collectionType",
+    "collectionName": "organisasi_mahasiswas",
+    "info": {
+        "singularName": "organisasi-mahasiswa",
+        "pluralName": "organisasi-mahasiswas",
+        "displayName": "organisasi_mahasiswa"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "organisasi_id": {
+            "type": "integer"
+        },
+        "mahasiswa_id": {
+            "type": "integer"
+        },
+        "jabatan": {
+            "type": "string",
+            "maxLength": 50
+        },
+        "periode": {
+            "type": "string",
+            "maxLength": 20
+        },
+        "organisasi": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::organisasi.organisasi",
+            "inversedBy": "organisasi_mahasiswas"
+        }
+    }
+}

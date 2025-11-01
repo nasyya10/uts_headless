@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "kegiatans",
+  "info": {
+    "singularName": "kegiatan",
+    "pluralName": "kegiatans",
+    "displayName": "kegiatan"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nama_kegiatan": {
+      "type": "string",
+      "maxLength": 150
+    },
+    "jenis_kegiatan": {
+      "type": "enumeration",
+      "enum": [
+        "seminar",
+        "lomba",
+        "workshop",
+        "lainnya"
+      ]
+    },
+    "tanggal_mulai": {
+      "type": "date"
+    },
+    "tanggal_selesai": {
+      "type": "date"
+    },
+    "lokasi": {
+      "type": "string",
+      "maxLength": 150
+    },
+    "deskripsi": {
+      "type": "text"
+    },
+    "mahasiswas": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::mahasiswa.mahasiswa",
+      "inversedBy": "kegiatans"
+    },
+    "kegiatan_mahasiswas": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::kegiatan-mahasiswa.kegiatan-mahasiswa",
+      "mappedBy": "kegiatan"
+    }
+  }
+}

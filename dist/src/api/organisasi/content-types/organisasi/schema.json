@@ -1,0 +1,58 @@
+{
+    "kind": "collectionType",
+    "collectionName": "organisasis",
+    "info": {
+        "singularName": "organisasi",
+        "pluralName": "organisasis",
+        "displayName": "organisasi"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "nama_organisasi": {
+            "type": "string",
+            "maxLength": 100
+        },
+        "jenis": {
+            "type": "enumeration",
+            "enum": [
+                "himpunan",
+                "bem",
+                "lain-lain"
+            ]
+        },
+        "periode": {
+            "type": "string",
+            "maxLength": 20
+        },
+        "deskripsi": {
+            "type": "text"
+        },
+        "email_kontak": {
+            "type": "string",
+            "maxLength": 100
+        },
+        "website": {
+            "type": "string",
+            "maxLength": 150
+        },
+        "media_sosial": {
+            "type": "string",
+            "maxLength": 150
+        },
+        "mahasiswas": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::mahasiswa.mahasiswa",
+            "mappedBy": "organisasis"
+        },
+        "organisasi_mahasiswas": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::organisasi-mahasiswa.organisasi-mahasiswa",
+            "mappedBy": "organisasi"
+        }
+    }
+}
